@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<!-- saved from url=(0035)file:///D:/merde/devoir%20vote.html -->
+<html lang="fr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Système de Vote Électronique</title>
+    <style>
+        /* Styles généraux */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0bc2cf;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* En-tête */
+        header {
+            background: linear-gradient(135deg, #2c3e50, #5d8bdb);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        /* Section d'instructions */
+        .instructions {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .instructions h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+        
+        .instructions ul {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        
+        /* Grille des candidats */
+        .candidates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        /* Carte candidat */
+        .candidate-card {
+            background-color: rgb(190, 245, 247);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+        }
+        
+        .candidate-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        .candidate-photo-container {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        
+        .candidate-photo {
+            width: 50%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 3px solid #4a6491;
+            border-radius: 15px;
+        }
+        
+        .candidate-info {
+            padding: 20px;
+            width: 100%;
+        }
+        
+        .candidate-name {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .candidate-party {
+            display: inline-block;
+            background-color: #eef2f7;
+            color: #4a6491;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .candidate-bio {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            text-align: justify;
+        }
+        
+        .vote-type {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            justify-content: center;
+        }
+        
+        .vote-type-icon {
+            margin-right: 10px;
+            color: #4a6491;
+            font-size: 1.2rem;
+        }
+        
+        .vote-type-text {
+            font-weight: 500;
+        }
+        
+        .vote-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #4a6491, #2c3e50);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .vote-btn:hover {
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+        }
+        
+        /* Section de confirmation */
+        .confirmation {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            margin-bottom: 30px;
+            display: none;
+        }
+        
+        .confirmation h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .confirmation-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .confirm-btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .confirm-yes {
+            background-color: #2ecc71;
+            color: white;
+        }
+        
+        .confirm-yes:hover {
+            background-color: #27ae60;
+        }
+        
+        .confirm-no {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .confirm-no:hover {
+            background-color: #c0392b;
+        }
+        
+        /* Pied de page */
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            color: #131e1f;
+            font-size: 15px;
+            border-top: 1px solid #ecf0f1;
+            margin-top: 40px;
+            background: linear-gradient(135deg, #2c3e50, #5d8bdb);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .candidates-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .candidate-photo {
+                width: 70%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .candidates-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .candidate-photo {
+                width: 80%;
+            }
+            
+            .confirmation-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Élections 2025</h1>
+            <p>Votez pour votre candidat préféré</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="instructions">
+            <h2>Instructions de vote</h2>
+            <ul>
+                <li>Consultez les informations de chaque candidat ci-dessous</li>
+                <li>Sélectionnez le candidat pour lequel vous souhaitez voter</li>
+                <li>Confirmez votre choix dans la boîte de dialogue qui s'affiche</li>
+                <li>Votre vote est anonyme et ne peut être modifié après confirmation</li>
+            </ul>
+        </section>
+        
+        <div class="candidates-grid">
+            <!-- Candidat 1 -->
+            <div class="candidate-card">
+                <div class="candidate-photo-container">
+                    <img src="./Système de Vote Électronique_files/Alexis-Tae-Biography-Age-Height-Family-Wiki-More.jpg" alt="Photo de Sophie Djaratou" class="candidate-photo">
+                </div>
+                <div class="candidate-info">
+                    <h2 class="candidate-name">Sophie Djaratou</h2>
+                    <span class="candidate-party">Parti Progressiste</span>
+                    <p class="candidate-bio">Ayant travaillé pendant des années au ministère de l'Éducation, Sophie Djaratou milite pour une réforme du système éducatif et soutient le concept d'égalité des genres.</p>
+                    <div class="vote-type">
+                        <span class="vote-type-icon">✓</span>
+                        <span class="vote-type-text">Vote unique</span>
+                    </div>
+                    <button class="vote-btn" data-candidate="Sophie Djaratou">Voter pour ce candidat</button>
+                </div>
+            </div>
+            
+            <!-- Candidat 2 -->
+            <div class="candidate-card">
+                <div class="candidate-photo-container">
+                    <img src="./Système de Vote Électronique_files/OIP.TxprRpkYIHl6CIftP5r6LAAAAA" alt="Photo de Thomas Elimbi" class="candidate-photo">
+                </div>
+                <div class="candidate-info">
+                    <h2 class="candidate-name">Thomas Elimbi</h2>
+                    <span class="candidate-party">Alliance Démocratique</span>
+                    <p class="candidate-bio">Économiste renommé, Thomas Elimbi propose un plan de relance économique axé sur l'innovation et la création d'emplois.</p>
+                    <div class="vote-type">
+                        <span class="vote-type-icon">✓</span>
+                        <span class="vote-type-text">Vote unique</span>
+                    </div>
+                    <button class="vote-btn" data-candidate="Thomas Elimbi">Voter pour ce candidat</button>
+                </div>
+            </div>
+            
+            <!-- Candidat 3 -->
+            <div class="candidate-card">
+                <div class="candidate-photo-container">
+                    <img src="./Système de Vote Électronique_files/492842.jpg" alt="Photo de Léa Ngo Malep" class="candidate-photo">
+                </div>
+                <div class="candidate-info">
+                    <h2 class="candidate-name">Léa Ngo Malep</h2>
+                    <span class="candidate-party">Mouvement Écologiste</span>
+                    <p class="candidate-bio">Militante écologiste de longue date, Léa Ngo Malep défend une politique environnementale ambitieuse et des mesures sociales fortes.</p>
+                    <div class="vote-type">
+                        <span class="vote-type-icon">✓</span>
+                        <span class="vote-type-text">Vote unique</span>
+                    </div>
+                    <button class="vote-btn" data-candidate="Léa Ngo Malep">Voter pour ce candidat</button>
+                </div>
+            </div>
+            
+            <!-- Candidat 4 -->
+            <div class="candidate-card">
+                <div class="candidate-photo-container">
+                    <img src="./Système de Vote Électronique_files/OIP._G9NBR1bITrWF5I8uu70LQHaMR" alt="Photo de Marc Kouamou" class="candidate-photo">
+                </div>
+                <div class="candidate-info">
+                    <h2 class="candidate-name">Marc Kouamou</h2>
+                    <span class="candidate-party">Union Républicaine</span>
+                    <p class="candidate-bio">Ancien maire de la capitale, Marc Kouamou prône une politique de sécurité renforcée et de développement des infrastructures.</p>
+                    <div class="vote-type">
+                        <span class="vote-type-icon">✓</span>
+                        <span class="vote-type-text">Vote unique</span>
+                    </div>
+                    <button class="vote-btn" data-candidate="Marc Kouamou">Voter pour ce candidat</button>
+                </div>
+            </div>
+            
+            <!-- Candidat 5 -->
+            <div class="candidate-card">
+                <div class="candidate-photo-container">
+                    <img src="./Système de Vote Électronique_files/EVC1114D04XX055H__40999.jpg" photo="" de="" fatoumata="" diallo"="" class="candidate-photo">
+                </div>
+                <div class="candidate-info">
+                    <h2 class="candidate-name">Fatoumata Diallo</h2>
+                    <span class="candidate-party">Parti Social</span>
+                    <p class="candidate-bio">Juriste spécialisée dans les droits humains, Fatoumata Diallo défend une politique de justice sociale et de protection des plus vulnérables.</p>
+                    <div class="vote-type">
+                        <span class="vote-type-icon">✓</span>
+                        <span class="vote-type-text">Vote unique</span>
+                    </div>
+                    <button class="vote-btn" data-candidate="Fatoumata Diallo">Voter pour ce candidat</button>
+                </div>
+            </div>
+            
+            <!-- Candidat 6 -->
+            <div class="candidate-card">
+                <div class="candidate-photo-container">
+                    <img src="./Système de Vote Électronique_files/740full-ernie-hudson.jpg" alt="Photo de Jean-Baptiste Okala" class="candidate-photo">
+                </div>
+                <div class="candidate-info">
+                    <h2 class="candidate-name">Jean-Baptiste Okala</h2>
+                    <span class="candidate-party">Alliance Centriste</span>
+                    <p class="candidate-bio">Entrepreneur à succès, Jean-Baptiste Okala propose une politique économique libérale et une simplification administrative.</p>
+                    <div class="vote-type">
+                        <span class="vote-type-icon">✓</span>
+                        <span class="vote-type-text">Vote unique</span>
+                    </div>
+                    <button class="vote-btn" data-candidate="Jean-Baptiste Okala">Voter pour ce candidat</button>
+                </div>
+            </div>
+            
+        <section class="confirmation" id="confirmation">
+            <h2>Confirmez votre vote</h2>
+            <p>Vous êtes sur le point de voter pour : <strong id="selected-candidate"></strong></p>
+            <p>Cette action est irréversible. Confirmez-vous votre choix ?</p>
+            <div class="confirmation-buttons">
+                <button class="confirm-btn confirm-yes" id="confirm-yes">Oui, je confirme</button>
+                <button class="confirm-btn confirm-no" id="confirm-no">Non, annuler</button>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>Système de vote électronique sécurisé - © 2025 Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sélection de tous les boutons de vote
+        const voteButtons = document.querySelectorAll('.vote-btn');
+        const confirmationSection = document.getElementById('confirmation');
+        const selectedCandidateElement = document.getElementById('selected-candidate');
+        const confirmYesButton = document.getElementById('confirm-yes');
+        const confirmNoButton = document.getElementById('confirm-no');
+        
+        let selectedCandidate = '';
+        
+        // Ajouter un écouteur d'événement à chaque bouton de vote
+        voteButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Récupérer le nom du candidat sélectionné
+                selectedCandidate = this.getAttribute('data-candidate');
+                selectedCandidateElement.textContent = selectedCandidate;
+                
+                // Afficher la section de confirmation
+                confirmationSection.style.display = 'block';
+                
+                // Faire défiler jusqu'à la section de confirmation
+                confirmationSection.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+        
+        // Gérer la confirmation du vote
+        confirmYesButton.addEventListener('click', function() {
+            // Afficher un message de confirmation
+            alert(Merci ! Votre vote pour ${selectedCandidate} a été enregistré.);
+            
+            // Masquer la section de confirmation
+            confirmationSection.style.display = 'none';
+            
+            // Désactiver tous les boutons de vote après confirmation
+            voteButtons.forEach(button => {
+                button.disabled = true;
+                button.textContent = 'Vote enregistré';
+                button.style.backgroundColor = '#95a5a6';
+                button.style.cursor = 'not-allowed';
+            });
+        });
+        
+        // Gérer l'annulation du vote
+        confirmNoButton.addEventListener('click', function() {
+            // Masquer la section de confirmation sans enregistrer le vote
+            confirmationSection.style.display = 'none';
+        });
+    </script>
+
+</div></body></html>
